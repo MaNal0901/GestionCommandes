@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Passer une Commande</title>
+  <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+</head>
+<body>
+<div class="container mt-5">
+  <h1 class="mb-4">Passer une Commande</h1>
+
+  <a th:href="@{/client}" class="btn btn-secondary mb-3">Retour au Dashboard</a>
+
+  <div class="card">
+    <div class="card-body">
+      <form th:action="@{/client/commander}" method="post">
+        <input type="hidden" name="clientId" value="1" />
+
+        <div class="mb-3">
+          <label for="produitId" class="form-label">Sélectionnez un produit</label>
+          <select class="form-select" id="produitId" name="produitId" required>
+            <option value="">Choisir un produit...</option>
+            <option th:each="produit : ${produits}"
+                    th:value="${produit.idProduit}"
+                    th:text="${produit.nomProduit} + ' - ' + ${produit.prixProduit} + ' DH (Stock: ' + ${produit.quantiteProduit} + ')'">
+              Produit
+            </option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="quantite" class="form-label">Quantité</label>
+          <input type="number" class="form-control" id="quantite" name="quantite" min="1" value="1" required>
+        </div>
+
+        <button type="submit" class="btn btn-success">Valider la commande</button>
+        <a th:href="@{/client/produits}" class="btn btn-secondary">Voir tous les produits</a>
+      </form>
+    </div>
+  </div>
+
+  <div th:if="${success}" class="alert alert-success mt-3">
+    <span th:text="${success}">Commande passée avec succès!</span>
+  </div>
+
+  <div th:if="${error}" class="alert alert-danger mt-3">
+    <span th:text="${error}">Erreur lors de la commande!</span>
+  </div>
+</div>
+
+<script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste des Produits</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+</head>
+<body>
+<div class="container mt-5">
+    <h1 class="mb-4">Liste des Produits</h1>
+
+    <a th:href="@{/client/dashboard}" class="btn btn-secondary mb-3">Retour au Dashboard</a>
+
+    <div class="row">
+        <div class="col-md-4 mb-3" th:each="produit : ${produits}">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title" th:text="${produit.nomProduit}">Nom Produit</h5>
+                    <p class="card-text" th:text="${produit.descProduit}">Description</p>
+                    <p><strong>Prix: </strong><span th:text="${produit.prixProduit} + ' DH'">0 DH</span></p>
+                    <p><strong>Stock: </strong><span th:text="${produit.quantiteProduit}">0</span></p>
+                    <a th:href="@{/Client/commander(clientId=1, produitId=${produit.idProduit})}" class="btn btn-success">Commander</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

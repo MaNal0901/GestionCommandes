@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter un Produit</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+</head>
+<body>
+<div class="container mt-5">
+    <h1 class="mb-4">Ajouter un Produit</h1>
+
+    <a th:href="@{/admin/produits}" class="btn btn-secondary mb-3">Retour à la liste</a>
+
+    <div class="card">
+        <div class="card-body">
+            <form th:action="@{/admin/ajouterProduit}" method="post">
+                <div class="mb-3">
+                    <label for="nomProduit" class="form-label">Nom du Produit</label>
+                    <input type="text" class="form-control" id="nomProduit" name="nomProduit" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="descProduit" class="form-label">Description</label>
+                    <textarea class="form-control" id="descProduit" name="descProduit" rows="3"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label for="prixProduit" class="form-label">Prix (DH)</label>
+                    <input type="number" step="0.01" class="form-control" id="prixProduit" name="prixProduit" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="quantiteProduit" class="form-label">Quantité en Stock</label>
+                    <input type="number" class="form-control" id="quantiteProduit" name="quantiteProduit" required>
+                </div>
+
+                <button type="submit" class="btn btn-success">Ajouter</button>
+                <a th:href="@{/admin/produits}" class="btn btn-secondary">Annuler</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

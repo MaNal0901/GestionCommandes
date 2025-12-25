@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Client</title>
+  <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+</head>
+<body>
+<div class="container mt-5">
+  <h1 class="mb-4">Bienvenue sur le Dashboard Client</h1>
+
+  <div class="row">
+    <div class="col-md-4 mb-3">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Produits</h5>
+          <p class="card-text">Voir tous les produits disponibles</p>
+          <a th:href="@{/client/produits}" class="btn btn-primary">Voir les produits</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Mes Commandes</h5>
+          <p class="card-text">Consulter l'historique de vos commandes</p>
+          <a th:href="@{/client/commandes}" class="btn btn-primary">Voir mes commandes</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Nouvelle Commande</h5>
+          <p class="card-text">Passer une nouvelle commande</p>
+          <a th:href="@{/client/commander}" class="btn btn-success">Commander</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-4">
+    <form th:action="@{/logout}" method="post">
+      <button type="submit" class="btn btn-danger">Déconnexion</button>
+    </form>
+  </div>
+</div>
+
+<script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

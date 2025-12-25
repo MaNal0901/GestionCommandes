@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes Commandes</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+</head>
+<body>
+<div class="container mt-5">
+    <h1 class="mb-4">Mes Commandes</h1>
+
+    <a th:href="@{/client/dashboard}" class="btn btn-secondary mb-3">Retour au Dashboard</a>
+
+    <div th:if="${#lists.isEmpty(commandes)}" class="alert alert-info">
+        Vous n'avez pas encore de commandes.
+        <a th:href="@{/client/commander}" class="btn btn-sm btn-primary ms-2">Passer une commande</a>
+    </div>
+
+    <div th:if="${!#lists.isEmpty(commandes)}">
+        <div class="card mb-3" th:each="commande : ${commandes}">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Commande N° <span th:text="${commande.idCommand}">1</span></h5>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <span th:if="${commande.statusCommande == 'ENATTENTE'}" class="badge bg-warning">En Attente</span>
+                        <span th:if="${commande.statusCommande == 'CONFIRMEE'}" class="badge bg-info">Confirmée</span>
+                        <span th:if="${commande.statusCommande == 'EXPEDIEE'}" class="badge bg-success">Expédiée</span>
+                        <span th:if="${commande.statusCommande == 'ANNNULEE'}" class="badge bg-danger">Annulée</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <h6>Produits commandés:</h6>
+                <table class="table table-sm">
+                    <thead>
+                    <tr>
+                        <th>Produit</th>
+                        <th>Prix Unitaire</th>
+                        <th>Quantité</th>
+                        <th>Total</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="ligne : ${commande.ligneCommandes}">
+                        <td th:text="${ligne.produit.nomProduit}">Produit</td>
+                        <td th:text="${ligne.produit.prixProduit} + ' DH'">0 DH</td>
+                        <td th:text="${ligne.quantiteCommandee}">1</td>
+                        <td th:text="${ligne.produit.prixProduit * ligne.quantiteCommandee} + ' DH'">0 DH</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

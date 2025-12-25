@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+</head>
+<body>
+<div class="container mt-5">
+    <h1 class="mb-4">Tableau de bord Admin</h1>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Gérer les Produits</h5>
+                    <a th:href="@{/admin/produits}" class="btn btn-primary">Voir les produits</a>
+                    <a th:href="@{/admin/ajouterProduit}" class="btn btn-success mt-2">Ajouter un produit</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Gérer les Commandes</h5>
+                    <a th:href="@{/admin/commandes}" class="btn btn-primary">Voir les commandes</a>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+
+</div>
+</body>
+</html>
